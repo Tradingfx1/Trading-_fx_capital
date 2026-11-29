@@ -237,13 +237,17 @@ main {
         <p>Account Balance:</p>
         <p id="customer-balance">Loading...</p>
 
-        <button type="button" onclick="logoutUser()">
-            Logout
-        </button>
 
-    </div>
+<button type="button" onclick="showWithdrawalMessage()">
+    Withdraw
+</button>
 
-</section>
+<p id="withdraw-message"></p>
+
+<button type="button" onclick="logoutUser()">
+    Logout
+</button>
+
 
 
 
@@ -409,6 +413,17 @@ function selectPayment(method) {
 window.showPage = showPage;
 window.selectPackage = selectPackage;
 window.selectPayment = selectPayment;
+
+function showWithdrawalMessage() {
+
+    document.getElementById('withdraw-message').textContent =
+        'Please wait until your package period is complete before requesting a withdrawal.';
+
+}
+
+window.showWithdrawalMessage = showWithdrawalMessage;
+
+ 
 // PHONE NUMBER CONVERSION
 function normalizePhone(number) {
     let phone = number.trim().replace(/[\s()-]/g, '');

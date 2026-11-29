@@ -5,35 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trading FX Capital</title>
-
 <style>
 * {
     box-sizing: border-box;
 }
 
 body {
- <div class="currency-symbols">
-    <span style="top:10%; left:10%;">$</span>
-    <span style="top:25%; left:80%;">€</span>
-    <span style="top:65%; left:15%;">£</span>
-    <span style="top:75%; left:85%;">¥</span>
-    <span style="top:45%; left:50%;">₿</span>
-    <span style="top:85%; left:45%;">₹</span>
-    <span style="top:15%; left:55%;">KSh</span>
-</div>
     margin: 0;
     min-height: 100vh;
     background-color: #090909;
     background-image:
-        radial-gradient(ellipse at 15% 20%, rgba(22, 163, 74, 0.30), transparent 40%),
-        radial-gradient(ellipse at 85% 75%, rgba(22, 163, 74, 0.25), transparent 40%);
-    background-repeat: no-repeat;
+        radial-gradient(ellipse at 15% 20%, rgba(22, 163, 74, 0.20), transparent 40%),
+        radial-gradient(ellipse at 85% 75%, rgba(22, 163, 74, 0.18), transparent 40%);
     background-attachment: fixed;
     color: white;
     font-family: Arial, sans-serif;
 }
 
- .currency-symbols {
+.currency-symbols {
     position: fixed;
     inset: 0;
     overflow: hidden;
@@ -50,14 +39,11 @@ body {
 }
 
 @keyframes floatCurrency {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-35px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-35px); }
 }
 </style>
+</head>
 
 
 

@@ -188,6 +188,30 @@ main {
     <p id="package-message"></p>
 
 </section>
+
+<section id="deposit" class="page">
+
+    <div class="card">
+
+        <h2>Deposit</h2>
+
+        <h3 id="deposit-amount">KSh 0</h3>
+
+        <div class="payment-options">
+
+            <button type="button" onclick="selectPayment('mpesa')">
+                M-PESA
+            </button>
+
+            <button type="button" onclick="selectPayment('paypal')">
+                PayPal
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
  
  
 
@@ -361,14 +385,30 @@ window.showPage = showPage;
 
 // PACKAGE SELECTION
 function selectPackage(amount) {
-    document.getElementById('package-message').textContent =
-        "You selected the KSh " + amount +
-        " package. Payment functionality is not yet enabled.";
+
+    localStorage.setItem('selectedPackage', amount);
+
+    showPage('deposit');
+
+    document.getElementById('deposit-amount').textContent =
+        'KSh ' + Number(amount).toLocaleString();
+}
+
+function selectPayment(method) {
+
+    if (method === 'paypal') {
+        return;
+    }
+
+    if (method === 'mpesa') {
+        return;
+    }
+
 }
 
 window.showPage = showPage;
 window.selectPackage = selectPackage;
-
+window.selectPayment = selectPayment;
 // PHONE NUMBER CONVERSION
 function normalizePhone(number) {
     let phone = number.trim().replace(/[\s()-]/g, '');

@@ -42,7 +42,7 @@ body {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-35px); }
 }
-<style>
+
 header {
     background: #151515;
     padding: 22px;
@@ -296,7 +296,8 @@ label {
 </button>
 
 
- 
+    </div>
+</section>
 
 <section id="login" class="page">
 
@@ -448,10 +449,12 @@ function selectPackage(amount) {
 function selectPayment(method) {
 
     if (method === 'paypal') {
+        alert('PayPal payments are not configured yet.');
         return;
     }
 
     if (method === 'mpesa') {
+        alert('M-PESA payments are not configured yet.');
         return;
     }
 
@@ -498,7 +501,7 @@ function getLoginEmail(phone) {
 // REGISTRATION
 const registerForm = document.getElementById('register-form');
 
-registerForm.addEventListener('submit', async function(event) {
+if (registerForm) registerForm.addEventListener('submit', async function(event) {
     event.preventDefault();
 
     const message = document.getElementById('register-message');
@@ -614,5 +617,49 @@ if (loginForm) {
             const password =
                 document.getElementById('login-password').value;
 
-            if (!phone || !password) {
-                throw
+            if (!password) {
+                throw new Error('Please enter your password.');
+            }
+
+            button.disabled = true;
+            message.textContent = 'Signing in...';
+
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: getLoginEmail(phone),
+                password: password
+            });
+
+            if (error) throw error;
+
+            loadCustomerDashboard(data.user);
+            loginForm.reset();
+            message.textContent = 'Login successful.';
+            showPage('account');
+
+        } catch (error) {
+            message.textContent = error.message || 'Unable to log in.';
+        } finally {
+            button.disabled = false;
+        }
+    });
+}
+
+// Restore an existing session when the page is opened or refreshed.
+const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+if (sessionError) {
+    console.error('Could not restore session:', sessionError.message);
+} else if (sessionData.session?.user) {
+    loadCustomerDashboard(sessionData.session.user);
+}
+
+// Keep the dashboard in sync when authentication changes.
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+    if (session?.user) {
+        loadCustomerDashboard(session.user);
+    }
+});
+
+</script>
+</body>
+</html>
+

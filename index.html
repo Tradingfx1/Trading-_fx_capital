@@ -583,7 +583,6 @@ function loadCustomerDashboard(user) {
 }
 // CUSTOMER LOGOUT
 async function logoutUser() {
-
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
@@ -600,58 +599,20 @@ window.logoutUser = logoutUser;
 // LOGIN
 const loginForm = document.getElementById('login-form');
 
-loginForm.addEventListener('submit', async function(event) {
-    event.preventDefault();
+if (loginForm) {
+    loginForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
 
-    const message = document.getElementById('login-message');
-    const button = loginForm.querySelector('button');
+        const message = document.getElementById('login-message');
+        const button = loginForm.querySelector('button');
 
-    try {
-        const phone = normalizePhone(
-            document.getElementById('login-phone').value
-        );
+        try {
+            const phone = normalizePhone(
+                document.getElementById('login-phone').value
+            );
 
-        const password =
-            document.getElementById('login-password').value;
+            const password =
+                document.getElementById('login-password').value;
 
-        button.disabled = true;
-        message.textContent = 'Signing you in...';
-
-        const { data, error } =
-            await supabaseClient.auth.signInWithPassword({
-                email: getLoginEmail(phone),
-                password: password
-            });
-
-        if (error) throw error;
-
-        message.textContent = 'Login successful! Welcome back.';
-
-        console.log('Logged in user:', data.user.id);
-
-        // Load customer dashboard
-        await loadCustomerDashboard(data.user);
-
-        // Open customer account dashboard
-        showPage('account');
-
-    } catch (error) {
-        message.textContent = error.message;
-        console.error('Login error:', error);
-
-    } finally {
-        button.disabled = false;
-    }
-});
-
-console.log('Trading FX Capital authentication initialized.');
-
-
-
-
-
-</script>
-
-
-</body>
-</html>
+            if (!phone || !password) {
+                throw

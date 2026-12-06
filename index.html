@@ -4,662 +4,489 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
 <title>Trading FX Capital</title>
 <style>
-* {
-    box-sizing: border-box;
+:root {
+  --bg:#07101d; --panel:#101d2d; --panel2:#14243a; --gold:#e6bd62;
+  --gold2:#f6d98f; --green:#38c987; --muted:#9eafc4; --line:rgba(230,189,98,.25);
+  --white:#f4f7fb; --red:#ff7777;
 }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background-color: #090909;
-    background-image:
-        radial-gradient(ellipse at 15% 20%, rgba(22, 163, 74, 0.20), transparent 40%),
-        radial-gradient(ellipse at 85% 75%, rgba(22, 163, 74, 0.18), transparent 40%);
-    background-attachment: fixed;
-    color: white;
-    font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--white);font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(ellipse at 10% 5%,rgba(29,91,125,.24),transparent 36%),
+             radial-gradient(ellipse at 90% 70%,rgba(180,133,48,.12),transparent 38%),var(--bg);
 }
-
-.currency-symbols {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.currency-symbols span {
-    position: absolute;
-    color: rgba(34, 197, 94, 0.15);
-    font-size: 55px;
-    font-weight: bold;
-    animation: floatCurrency 12s ease-in-out infinite;
-}
-
-@keyframes floatCurrency {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-35px); }
-}
-
-header {
-    background: #151515;
-    padding: 22px;
-    text-align: center;
-    border-bottom: 2px solid #008000;
-}
-
-h1, h2, h3 {
-    color: #008000
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 18px;
-}
-
-button {
-    background: #008000;
-    color: #fff;
-    border: 0;
-    padding: 12px 20px;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #f0d17b;
-}
-
-main {
-    max-width: 750px;
-    margin: 25px auto;
-    padding: 18px;
-}
-
-.card {
-    background: #181818;
-    border: 1px solid #80672f;
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 18px;
-}
-
-.package-price {
-    font-size: 30px;
-    color: #008000;
-    font-weight: bold;
-}
-
-.package-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.package-card {
-    text-align: center;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-
-
-@media (max-width: 500px) {
-    .package-grid {
-        grid-template-columns: 1fr;
-    }
-}
- input {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0 18px;
-    background: #222;
-    color: white;
-    border: 1px solid #008000;
-    border-radius: 7px;
-    box-sizing: border-box;
-    font-size: 16px;
-}
-
-label {
-    display: block;
-    color: white;
-    margin-top: 12px;
-}
+button,input{font:inherit}
+button{cursor:pointer}
+.currency-symbols{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.currency-symbols span{position:absolute;color:rgba(230,189,98,.075);font-size:clamp(35px,6vw,70px);font-weight:bold;animation:floatCurrency 14s ease-in-out infinite}
+.currency-symbols span:nth-child(1){left:5%;top:25%}
+.currency-symbols span:nth-child(2){right:8%;top:45%;animation-delay:-4s}
+.currency-symbols span:nth-child(3){left:20%;bottom:8%;animation-delay:-8s}
+.currency-symbols span:nth-child(4){right:25%;top:8%;animation-delay:-2s}
+@keyframes floatCurrency{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-24px) rotate(5deg)}}
+header,nav,main,footer{position:relative;z-index:1}
+header{text-align:center;padding:28px 16px 22px;background:rgba(8,17,31,.92);border-bottom:1px solid var(--line)}
+.brand-mark{display:inline-grid;place-items:center;width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;color:var(--gold);font-size:24px;margin-bottom:8px;box-shadow:0 0 25px rgba(230,189,98,.12)}
+header h1{margin:0;color:var(--gold2);font-size:clamp(23px,4vw,34px);letter-spacing:2px}
+header p{margin:9px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:14px;background:rgba(12,24,40,.88);border-bottom:1px solid rgba(255,255,255,.06)}
+button{background:linear-gradient(135deg,#d8ad50,#f3d58a);color:#17202b;border:0;padding:12px 18px;border-radius:9px;font-weight:700;transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.65;cursor:not-allowed;transform:none}
+nav button{background:#1b2b40;color:#e8edf5;border:1px solid rgba(230,189,98,.22);padding:10px 16px}
+nav button:hover{background:#263b55}
+main{width:min(1100px,100%);margin:26px auto;padding:0 18px}
+.page{display:none}.page.active{display:block}
+.card{background:linear-gradient(145deg,rgba(20,36,58,.97),rgba(13,25,42,.97));border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 14px 38px rgba(0,0,0,.18)}
+h2,h3{color:var(--gold2);margin-top:0}
+p{line-height:1.55}
+.muted,.subtle{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:center;overflow:hidden}
+.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin-bottom:12px}
+.hero-art{min-height:190px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(circle,rgba(230,189,98,.16),transparent 65%)}
+.hero-art .orbit{width:155px;height:155px;border:1px solid rgba(230,189,98,.55);border-radius:50%;display:grid;place-items:center;position:relative;color:var(--gold);font-size:58px;box-shadow:0 0 45px rgba(230,189,98,.1)}
+.hero-art .orbit:before,.hero-art .orbit:after{content:"";position:absolute;border:1px solid rgba(56,201,135,.35);border-radius:50%;inset:15px;transform:rotate(45deg) scaleX(1.35)}
+.hero-art .orbit:after{inset:28px;transform:rotate(-35deg) scaleX(1.5)}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 2px 12px}
+.section-heading h2{margin:0}
+.market-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.rate-card{background:rgba(16,29,45,.95);border:1px solid rgba(230,189,98,.2);border-radius:13px;padding:15px;min-width:0}
+.rate-pair{font-weight:700;color:#f3d58a;font-size:14px}
+.rate-value{font-size:19px;font-weight:700;margin:10px 0 5px;overflow-wrap:anywhere}
+.rate-change{font-size:12px;color:var(--muted)}
+.rate-change.up{color:var(--green)}.rate-change.down{color:var(--red)}
+.market-note{font-size:12px;color:var(--muted);margin:12px 2px 0}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.service-item{padding:18px;border-radius:13px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07)}
+.service-item strong{color:var(--gold2)}
+.package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.package-card{text-align:center;position:relative;overflow:hidden}
+.package-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--machine-color,var(--gold)),transparent)}
+.package-card h3{margin:12px 0 8px}
+.package-price{font-size:30px;color:var(--gold2);font-weight:800;margin:10px 0}
+.machine-art{height:155px;margin:-2px auto 8px;display:grid;place-items:center;color:var(--machine-color,var(--gold))}
+.machine-art svg{width:155px;height:145px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.package-card .package-detail{color:#c0ccda;margin:7px 0;font-size:14px}
+.package-card button{margin-top:12px;width:100%}
+.package-card.starter{--machine-color:#55c8a0}
+.package-card.basic{--machine-color:#62a9ed}
+.package-card.advanced{--machine-color:#bb8cff}
+.package-card.premium{--machine-color:#f0bd58}
+.notice{border:1px solid rgba(255,193,94,.32);background:rgba(255,193,94,.07);border-radius:12px;padding:14px;color:#e8d8b4;font-size:13px;line-height:1.55}
+input{display:block;width:100%;padding:13px;margin:9px 0 17px;background:#0b1726;color:white;border:1px solid rgba(230,189,98,.35);border-radius:8px;font-size:16px}
+input:focus{outline:2px solid rgba(230,189,98,.25);border-color:var(--gold)}
+label{display:block;color:#e5eaf1;margin-top:12px;font-size:14px}
+a{color:var(--gold2)}
+.payment-options{display:flex;gap:10px;flex-wrap:wrap}
+.payment-options button{flex:1;min-width:130px}
+#package-message,#login-message,#register-message,#withdraw-message{color:var(--gold2);overflow-wrap:anywhere}
+footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px solid rgba(255,255,255,.07);font-size:13px}
+@media(max-width:800px){.market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){main{padding:0 12px;margin:17px auto}.hero{grid-template-columns:1fr}.hero-art{min-height:130px}.hero-art .orbit{width:115px;height:115px;font-size:43px}.package-grid,.service-grid{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px}nav{gap:7px}nav button{padding:9px 11px;font-size:13px}}
 </style>
 </head>
-
 <body>
-</style>
-</head>
-
-<body>
+<div class="currency-symbols" aria-hidden="true"><span>$</span><span>€</span><span>£</span><span>¥</span></div>
 
 <header>
-    <h1>TRADING FX CAPITAL</h1>
-    <p>PRECISION • DISCIPLINE • MARKETS</p>
+  <div class="brand-mark" aria-hidden="true">↗</div>
+  <h1>TRADING FX CAPITAL</h1>
+  <p>PRECISION • DISCIPLINE • MARKETS</p>
 </header>
 
-<nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('packages')">Packages</button>
-    <button onclick="showPage('account')">My Account</button>
-    <button onclick="showPage('login')">Login</button>
+<nav aria-label="Main navigation">
+  <button type="button" onclick="showPage('home')">Home</button>
+  <button type="button" onclick="showPage('packages')">Packages</button>
+  <button type="button" onclick="showPage('account')">My Account</button>
+  <button type="button" onclick="showPage('login')">Login</button>
 </nav>
 
 <main>
-  
 <section id="home" class="page active">
- 
-    <div class="card">
-        <h2>Welcome to Trading FX Capital</h2>
-        <p>Your financial dashboard.</p>
-        <p>Explore our available packages below.</p>
-        <button onclick="showPage('packages')">
-            View Packages
-        </button>
+  <div class="card hero">
+    <div>
+      <p class="subtle">WELCOME TO TRADING FX CAPITAL</p>
+      <h2>Explore the world of currency markets.</h2>
+      <p class="muted">View indicative exchange rates, learn about currency pairs and explore the available account packages.</p>
+      <button type="button" onclick="showPage('packages')">Explore Packages</button>
     </div>
+    <div class="hero-art" aria-hidden="true"><div class="orbit">↗</div></div>
+  </div>
 
-    <div class="card">
-        <h2>Our Services</h2>
-        <p>Explore our available trading capital packages
-        and customer account services.</p>
-    </div>
+  <div class="section-heading">
+    <h2>Currency Market Watch</h2>
+    <span class="subtle" id="market-status">Loading rates…</span>
+  </div>
+  <div class="market-grid" id="market-grid" aria-live="polite">
+    <div class="rate-card"><div class="rate-pair">USD/KES</div><div class="rate-value">Loading…</div><div class="rate-change">Fetching indicative rate</div></div>
+    <div class="rate-card"><div class="rate-pair">EUR/USD</div><div class="rate-value">Loading…</div><div class="rate-change">Fetching indicative rate</div></div>
+    <div class="rate-card"><div class="rate-pair">GBP/USD</div><div class="rate-value">Loading…</div><div class="rate-change">Fetching indicative rate</div></div>
+    <div class="rate-card"><div class="rate-pair">USD/JPY</div><div class="rate-value">Loading…</div><div class="rate-change">Fetching indicative rate</div></div>
+    <div class="rate-card"><div class="rate-pair">GBP/KES</div><div class="rate-value">Loading…</div><div class="rate-change">Fetching indicative rate</div></div>
+  </div>
+  <p class="market-note">Indicative reference rates, not executable trading quotes. The data provider may update rates periodically rather than tick-by-tick. Rates are fetched from a public exchange-rate feed and refresh automatically when available. They may differ from bank, broker or M-Pesa rates.</p>
 
+  <div class="section-heading"><h2>Our Services</h2></div>
+  <div class="card service-grid">
+    <div class="service-item"><strong>Currency market information</strong><p class="muted">Follow selected currency pairs and indicative exchange-rate movements.</p></div>
+    <div class="service-item"><strong>Customer account access</strong><p class="muted">Register or sign in to access your customer account area.</p></div>
+  </div>
 </section>
 
 <section id="packages" class="page">
-
-    <h2>Choose Your Package</h2>
-    <p>Select a package to get started.</p>
-
-    <div class="package-grid">
-
-<div class="card package-card">
-    <h3>Starter Package</h3>
-    <div class="package-price">KSh 520</div>
-    <p>Illustrative amount: KSh 1,040</p>
-    <p>Time period: 14 hours</p>
-    <button onclick="selectPackage(520)">
-        Select Package
-    </button>
-</div>
-
-<div class="card package-card">
-    <h3>Basic Package</h3>
-    <div class="package-price">KSh 1,500</div>
-    <p>Illustrative amount: KSh 3,000</p>
-    <p>Time period: 18 hours</p>
-    <button onclick="selectPackage(1500)">
-        Select Package
-    </button>
-</div>
-
-<div class="card package-card">
-    <h3>Advanced Package</h3>
-    <div class="package-price">KSh 3,500</div>
-    <p>Illustrative amount: KSh 7,000</p>
-    <p>Time period: 24 hours</p>
-    <button onclick="selectPackage(3500)">
-        Select Package
-    </button>
-</div>
-
-<div class="card package-card">
-    <h3>Premium Package</h3>
-    <div class="package-price">KSh 7,000</div>
-    <p>Illustrative amount: KSh 14,000</p>
-    <p>Time period: 32 hours</p>
-    <button onclick="selectPackage(7000)">
-        Select Package
-    </button>
-</div>
-
-
-
+  <div class="section-heading"><h2>Explore Our Packages</h2></div>
+  <p class="muted">Review the package amounts and details below.</p>
+  <div class="package-grid">
+    <div class="card package-card starter">
+      <div class="machine-art" aria-hidden="true">
+        <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M38 128h104M48 120V36q0-8 8-8h68q8 0 8 8v84" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <rect x="60" y="43" width="60" height="38" rx="6" fill="#102b36" stroke="currentColor" stroke-width="3"/>
+          <path d="M68 68l12-12 10 7 17-14" stroke="#55c8a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="90" cy="100" r="10" stroke="currentColor" stroke-width="4"/><path d="M90 90v20M80 100h20" stroke="currentColor" stroke-width="2"/>
+          <path d="M72 28V17h36v11" stroke="currentColor" stroke-width="4"/>
+        </svg>
+      </div>
+      <h3>Starter Package</h3><div class="package-price">KSh 520</div>
+      <p class="package-detail">Illustrative target amount: KSh 1,040</p>
+      <p class="package-detail">Example period: 14 hours</p>
+      <button type="button" onclick="selectPackage(520)">Select Package</button>
     </div>
 
-    <p id="package-message"></p>
+    <div class="card package-card basic">
+      <div class="machine-art" aria-hidden="true">
+        <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 127h120M42 118V31q0-8 8-8h80q8 0 8 8v87" stroke="currentColor" stroke-width="5"/>
+          <rect x="56" y="37" width="68" height="45" rx="7" fill="#142d49" stroke="currentColor" stroke-width="3"/>
+          <path d="M65 69l13-17 13 9 22-17" stroke="#62a9ed" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="70" cy="101" r="7" fill="currentColor"/><circle cx="90" cy="101" r="7" fill="currentColor"/><circle cx="110" cy="101" r="7" fill="currentColor"/>
+          <path d="M72 23V12h36v11" stroke="currentColor" stroke-width="4"/>
+        </svg>
+      </div>
+      <h3>Basic Package</h3><div class="package-price">KSh 1,500</div>
+      <p class="package-detail">Illustrative target amount: KSh 3,000</p>
+      <p class="package-detail">Example period: 18 hours</p>
+      <button type="button" onclick="selectPackage(1500)">Select Package</button>
+    </div>
 
+    <div class="card package-card advanced">
+      <div class="machine-art" aria-hidden="true">
+        <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M25 128h130M36 118V33q0-9 9-9h90q9 0 9 9v85" stroke="currentColor" stroke-width="5"/>
+          <rect x="49" y="35" width="82" height="49" rx="7" fill="#2b2142" stroke="currentColor" stroke-width="3"/>
+          <path d="M58 71l14-13 12 5 12-17 12 8 14-12" stroke="#bb8cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 100h60M67 109h46" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="90" cy="15" r="7" stroke="currentColor" stroke-width="3"/>
+        </svg>
+      </div>
+      <h3>Advanced Package</h3><div class="package-price">KSh 3,500</div>
+      <p class="package-detail">Illustrative target amount: KSh 7,000</p>
+      <p class="package-detail">Example period: 24 hours</p>
+      <button type="button" onclick="selectPackage(3500)">Select Package</button>
+    </div>
+
+    <div class="card package-card premium">
+      <div class="machine-art" aria-hidden="true">
+        <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 128h136M34 117V30q0-9 9-9h94q9 0 9 9v87" stroke="currentColor" stroke-width="5"/>
+          <rect x="47" y="33" width="86" height="52" rx="8" fill="#3b3020" stroke="currentColor" stroke-width="3"/>
+          <path d="M56 72l14-17 13 8 15-20 12 10 14-14" stroke="#f0bd58" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64 100h52M71 110h38" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M90 7l5 8 9 1-7 6 2 9-9-5-9 5 2-9-7-6 9-1 5-8z" fill="currentColor"/>
+        </svg>
+      </div>
+      <h3>Premium Package</h3><div class="package-price">KSh 7,000</div>
+      <p class="package-detail">Illustrative target amount: KSh 14,000</p>
+      <p class="package-detail">Example period: 32 hours</p>
+      <button type="button" onclick="selectPackage(7000)">Select Package</button>
+    </div>
+  </div>
+  <div class="notice">Risk notice: Forex trading involves substantial risk and can result in losses, including loss of the amount invested. The illustrative target amounts and example periods shown here are not guaranteed returns or promises of profit. Actual results, if any, may be lower or negative.</div>
+  <p id="package-message"></p>
 </section>
 
 <section id="deposit" class="page">
-
-    <div class="card">
-
-        <h2>Deposit</h2>
-
-        <h3 id="deposit-amount">KSh 0</h3>
-
-        <div class="payment-options">
-
-            <button type="button" onclick="selectPayment('mpesa')">
-                M-PESA
-            </button>
-
-            <button type="button" onclick="selectPayment('paypal')">
-                PayPal
-            </button>
-
-        </div>
-
+  <div class="card">
+    <h2>Deposit</h2>
+    <p class="muted">Selected package amount</p>
+    <h3 id="deposit-amount">KSh 0</h3>
+    <div class="payment-options">
+      <button type="button" onclick="selectPayment('mpesa')">M-PESA</button>
+      <button type="button" onclick="selectPayment('paypal')">PayPal</button>
     </div>
-
+    <p class="muted">Payment processing is not connected yet. Selecting a method will not transfer money.</p>
+  </div>
 </section>
- 
- 
 
 <section id="account" class="page">
-
-    <div class="card">
-        <h2>My Account</h2>
-
-        <p>Welcome to Trading FX Capital.</p>
-
-        <p>Phone Number:</p>
-        <p id="customer-phone">Loading...</p>
-
-        <p>Customer ID:</p>
-        <p id="customer-id">Loading...</p>
-
-        <p>Account Status:</p>
-        <p id="customer-status">Loading...</p>
-
-        <p>Package:</p>
-        <p id="customer-package">Loading...</p>
-
-        <p>Account Balance:</p>
-        <p id="customer-balance">Loading...</p>
-
-
-<button type="button" onclick="showWithdrawalMessage()">
-    Withdraw
-</button>
-
-<p id="withdraw-message"></p>
-
-<button type="button" onclick="logoutUser()">
-    Logout
-</button>
-
-
-    </div>
+  <div class="card">
+    <h2>My Account</h2>
+    <p>Welcome to Trading FX Capital.</p>
+    <p>Phone Number:</p><p id="customer-phone">Loading...</p>
+    <p>Customer ID:</p><p id="customer-id">Loading...</p>
+    <p>Account Status:</p><p id="customer-status">Loading...</p>
+    <p>Package:</p><p id="customer-package">Loading...</p>
+    <p>Account Balance:</p><p id="customer-balance">Loading...</p>
+    <button type="button" onclick="showWithdrawalMessage()">Withdraw</button>
+    <p id="withdraw-message"></p>
+    <button type="button" onclick="logoutUser()">Logout</button>
+  </div>
 </section>
 
 <section id="login" class="page">
-
-    <div class="card">
-        <h2>Customer Login</h2>
-        <p>Welcome back to Trading FX Capital.</p>
-
-        <form id="login-form">
-
-            <label for="login-phone">Phone Number (Username)</label>
-            <input
-                type="tel"
-                id="login-phone"
-                placeholder="+2547XXXXXXXX"
-                required
-            >
-
-            <label for="login-password">Password</label>
-            <input
-                type="password"
-                id="login-password"
-                placeholder="Enter your password"
-                required
-            >
-
-            <button type="submit">Login</button>
-
-            <p id="login-message"></p>
-
-        </form>
-
-        <p>
-            Don't have an account?
-            <a href="#" onclick="showPage('register'); return false;">
-                Create Account
-            </a>
-        </p>
-    </div>
-
+  <div class="card">
+    <h2>Customer Login</h2>
+    <p class="muted">Welcome back to Trading FX Capital.</p>
+    <form id="login-form">
+      <label for="login-phone">Phone Number (Username)</label>
+      <input type="tel" id="login-phone" placeholder="+2547XXXXXXXX" required>
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" placeholder="Enter your password" required>
+      <button type="submit">Login</button>
+      <p id="login-message"></p>
+    </form>
+    <p>Don't have an account? <a href="#" onclick="showPage('register'); return false;">Create Account</a></p>
+  </div>
 </section>
 
 <section id="register" class="page">
-
-    <div class="card">
-        <h2>Create Account</h2>
-        <p>Join Trading FX Capital today.</p>
-
-        <form id="register-form">
-
-            <label for="register-phone">Phone Number (Username)</label>
-            <input
-                type="tel"
-                id="register-phone"
-                placeholder="+2547XXXXXXXX"
-                required
-            >
-
-            <label for="register-password">Create Password</label>
-            <input
-                type="password"
-                id="register-password"
-                placeholder="Create a password"
-                minlength="8"
-                required
-            >
-
-            <label for="confirm-password">Confirm Password</label>
-            <input
-                type="password"
-                id="confirm-password"
-                placeholder="Enter password again"
-                minlength="8"
-                required
-            >
-
-            <button type="submit">Create Account</button>
-
-            <p id="register-message"></p>
-
-        </form>
-
-        <p>
-            Already have an account?
-            <a href="#" onclick="showPage('login'); return false;">
-                Login
-            </a>
-        </p>
-    </div>
-
+  <div class="card">
+    <h2>Create Account</h2>
+    <p class="muted">Join Trading FX Capital today.</p>
+    <form id="register-form">
+      <label for="register-phone">Phone Number (Username)</label>
+      <input type="tel" id="register-phone" placeholder="+2547XXXXXXXX" required>
+      <label for="register-password">Create Password</label>
+      <input type="password" id="register-password" placeholder="Create a password" minlength="8" required>
+      <label for="confirm-password">Confirm Password</label>
+      <input type="password" id="confirm-password" placeholder="Enter password again" minlength="8" required>
+      <button type="submit">Create Account</button>
+      <p id="register-message"></p>
+    </form>
+    <p>Already have an account? <a href="#" onclick="showPage('login'); return false;">Login</a></p>
+  </div>
 </section>
-
-
 </main>
 
-<footer>
-    <p>Trading FX Capital</p>
-  
-</footer>
-
-
+<footer><p>Trading FX Capital</p><p>Market rates are indicative only. Trading carries risk.</p></footer>
 
 <script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL = "https://krancsetehjnrwimdbju.supabase.co";
 const SUPABASE_KEY = "sb_publishable_cjG-1K9PV5-kWiriZLBDKg_wumFrdOC";
-
-const supabaseClient = createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
+const supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
 window.supabaseClient = supabaseClient;
-
 
 // PAGE NAVIGATION
 function showPage(id) {
-    const targetPage = document.getElementById(id);
-
-    if (!targetPage) {
-        console.error('Page not found:', id);
-        return;
-    }
-
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
-
-    targetPage.classList.add('active');
-
-    console.log('Successfully opened page:', id);
+  const targetPage = document.getElementById(id);
+  if (!targetPage) {
+    console.error('Page not found:', id);
+    return;
+  }
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+  targetPage.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-
 window.showPage = showPage;
-
 
 // PACKAGE SELECTION
 function selectPackage(amount) {
-
-    localStorage.setItem('selectedPackage', amount);
-
-    showPage('deposit');
-
-    document.getElementById('deposit-amount').textContent =
-        'KSh ' + Number(amount).toLocaleString();
+  localStorage.setItem('selectedPackage', amount);
+  showPage('deposit');
+  document.getElementById('deposit-amount').textContent = 'KSh ' + Number(amount).toLocaleString('en-KE');
 }
-
 function selectPayment(method) {
-
-    if (method === 'paypal') {
-        alert('PayPal payments are not configured yet.');
-        return;
-    }
-
-    if (method === 'mpesa') {
-        alert('M-PESA payments are not configured yet.');
-        return;
-    }
-
+  if (method === 'paypal') {
+    alert('PayPal payments are not configured yet. No payment has been made.');
+    return;
+  }
+  if (method === 'mpesa') {
+    alert('M-PESA payments are not configured yet. No payment has been made.');
+  }
 }
-
-window.showPage = showPage;
 window.selectPackage = selectPackage;
 window.selectPayment = selectPayment;
 
 function showWithdrawalMessage() {
-
-    document.getElementById('withdraw-message').textContent =
-        'Please wait until your package period is complete before requesting a withdrawal.';
-
+  document.getElementById('withdraw-message').textContent =
+    'Please wait until your package period is complete before requesting a withdrawal.';
 }
-
 window.showWithdrawalMessage = showWithdrawalMessage;
 
- 
+// INDICATIVE CURRENCY RATES
+const marketGrid = document.getElementById('market-grid');
+const marketStatus = document.getElementById('market-status');
+const pairs = [
+  {name:'USD/KES', calculate:r=>r.KES},
+  {name:'EUR/USD', calculate:r=>1/r.EUR},
+  {name:'GBP/USD', calculate:r=>1/r.GBP},
+  {name:'USD/JPY', calculate:r=>r.JPY},
+  {name:'GBP/KES', calculate:r=>r.KES/r.GBP}
+];
+function formatRate(value, pair) {
+  if (!Number.isFinite(value)) return 'Unavailable';
+  return value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:pair.includes('JPY')?2:4});
+}
+async function loadCurrencyRates() {
+  try {
+    marketStatus.textContent = 'Updating…';
+    const response = await fetch('https://open.er-api.com/v6/latest/USD', {cache:'no-store'});
+    if (!response.ok) throw new Error('Rate service unavailable');
+    const data = await response.json();
+    if (data.result !== 'success' || !data.rates) throw new Error('No rate data received');
+    const rates = data.rates;
+    marketGrid.innerHTML = '';
+    pairs.forEach(pair => {
+      const value = pair.calculate(rates);
+      const card = document.createElement('div');
+      card.className = 'rate-card';
+      const title = document.createElement('div');
+      title.className = 'rate-pair';
+      title.textContent = pair.name;
+      const amount = document.createElement('div');
+      amount.className = 'rate-value';
+      amount.textContent = formatRate(value,pair.name);
+      const note = document.createElement('div');
+      note.className = 'rate-change';
+      note.textContent = 'Indicative reference rate';
+      card.append(title,amount,note);
+      marketGrid.appendChild(card);
+    });
+    const updated = data.time_last_update_utc ? new Date(data.time_last_update_utc) : new Date();
+    marketStatus.textContent = 'Feed updated: ' + updated.toLocaleString();
+  } catch (error) {
+    console.error('Currency rates could not be loaded:', error);
+    marketStatus.textContent = 'Rates temporarily unavailable';
+    if (!marketGrid.children.length) {
+      marketGrid.innerHTML = '<div class="rate-card"><div class="rate-pair">Market feed</div><div class="rate-value">Unavailable</div><div class="rate-change">Please try again later.</div></div>';
+    }
+  }
+}
+loadCurrencyRates();
+setInterval(loadCurrencyRates, 15 * 60 * 1000);
+
 // PHONE NUMBER CONVERSION
 function normalizePhone(number) {
-    let phone = number.trim().replace(/[\s()-]/g, '');
-
-    if (/^0[17]\d{8}$/.test(phone)) {
-        phone = '+254' + phone.substring(1);
-    } else if (/^254[17]\d{8}$/.test(phone)) {
-        phone = '+' + phone;
-    }
-
-    if (!/^\+254[17]\d{8}$/.test(phone)) {
-        throw new Error(
-            'Enter a valid Kenyan phone number, e.g. 0712345678.'
-        );
-    }
-
-    return phone;
+  let phone = number.trim().replace(/[\s()-]/g, '');
+  if (/^0[17]\d{8}$/.test(phone)) {
+    phone = '+254' + phone.substring(1);
+  } else if (/^254[17]\d{8}$/.test(phone)) {
+    phone = '+' + phone;
+  }
+  if (!/^\+254[17]\d{8}$/.test(phone)) {
+    throw new Error('Enter a valid Kenyan phone number, e.g. 0712345678.');
+  }
+  return phone;
 }
-
-// INTERNAL SUPABASE LOGIN IDENTIFIER
 function getLoginEmail(phone) {
-    return phone.substring(1) + '@phone.tradingfxcapital.com';
+  return phone.substring(1) + '@phone.tradingfxcapital.com';
 }
 
 // REGISTRATION
 const registerForm = document.getElementById('register-form');
-
-if (registerForm) registerForm.addEventListener('submit', async function(event) {
+if (registerForm) {
+  registerForm.addEventListener('submit', async function(event) {
     event.preventDefault();
-
     const message = document.getElementById('register-message');
     const button = registerForm.querySelector('button');
-
     try {
-        const phone = normalizePhone(
-            document.getElementById('register-phone').value
-        );
-
-        const password =
-            document.getElementById('register-password').value;
-
-        const confirmPassword =
-            document.getElementById('confirm-password').value;
-
-        if (password.length < 8) {
-            throw new Error('Password must have at least 8 characters.');
-        }
-
-        if (password !== confirmPassword) {
-            throw new Error('Your passwords do not match.');
-        }
-
-        button.disabled = true;
-        message.textContent = 'Creating your account...';
-
-        const { data, error } = await supabaseClient.auth.signUp({
-            email: getLoginEmail(phone),
-            password: password,
-            options: {
-                data: {
-                    phone_number: phone
-                }
-            }
-        });
-
-        if (error) throw error;
-
-        if (!data.session) {
-            message.textContent =
-                'Account created. Email confirmation is still enabled. ' +
-                'Disable it in Supabase before continuing.';
-            return;
-        }
-
-        message.textContent =
-            'Account created successfully! You can now log in.';
-
-        registerForm.reset();
-
-    } catch (error) {
-        message.textContent = error.message;
-    } finally {
-        button.disabled = false;
-    }
-});
-
- // CUSTOMER DASHBOARD
-
-function loadCustomerDashboard(user) {
-
-    if (!user) {
-        console.error('No authenticated user found.');
+      const phone = normalizePhone(document.getElementById('register-phone').value);
+      const password = document.getElementById('register-password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+      if (password.length < 8) throw new Error('Password must have at least 8 characters.');
+      if (password !== confirmPassword) throw new Error('Your passwords do not match.');
+      button.disabled = true;
+      message.textContent = 'Creating your account...';
+      const {data,error} = await supabaseClient.auth.signUp({
+        email:getLoginEmail(phone),
+        password:password,
+        options:{data:{phone_number:phone}}
+      });
+      if (error) throw error;
+      if (!data.session) {
+        message.textContent = 'Account created. Email confirmation is still enabled. Disable it in Supabase before continuing.';
         return;
+      }
+      message.textContent = 'Account created successfully! You can now log in.';
+      registerForm.reset();
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
     }
-
-    document.getElementById('customer-phone').textContent =
-        user.user_metadata?.phone_number || 'Not available';
-
-    document.getElementById('customer-id').textContent =
-        user.id || 'Not available';
-
-    document.getElementById('customer-status').textContent =
-        'Authenticated';
-
-    document.getElementById('customer-package').textContent =
-        'Not selected';
-
-    document.getElementById('customer-balance').textContent =
-        'Not available';
+  });
 }
+
+// CUSTOMER DASHBOARD
+function loadCustomerDashboard(user) {
+  if (!user) {
+    console.error('No authenticated user found.');
+    return;
+  }
+  document.getElementById('customer-phone').textContent = user.user_metadata?.phone_number || 'Not available';
+  document.getElementById('customer-id').textContent = user.id || 'Not available';
+  document.getElementById('customer-status').textContent = 'Authenticated';
+  document.getElementById('customer-package').textContent = 'Not selected';
+  document.getElementById('customer-balance').textContent = 'Not available';
+}
+
 // CUSTOMER LOGOUT
 async function logoutUser() {
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-        alert(error.message);
-        return;
-    }
-
-    showPage('login');
+  const {error} = await supabaseClient.auth.signOut();
+  if (error) {
+    alert(error.message);
+    return;
+  }
+  showPage('login');
 }
-
 window.logoutUser = logoutUser;
-
 
 // LOGIN
 const loginForm = document.getElementById('login-form');
-
 if (loginForm) {
-    loginForm.addEventListener('submit', async function(event) {
-        event.preventDefault();
-
-        const message = document.getElementById('login-message');
-        const button = loginForm.querySelector('button');
-
-        try {
-            const phone = normalizePhone(
-                document.getElementById('login-phone').value
-            );
-
-            const password =
-                document.getElementById('login-password').value;
-
-            if (!password) {
-                throw new Error('Please enter your password.');
-            }
-
-            button.disabled = true;
-            message.textContent = 'Signing in...';
-
-            const { data, error } = await supabaseClient.auth.signInWithPassword({
-                email: getLoginEmail(phone),
-                password: password
-            });
-
-            if (error) throw error;
-
-            loadCustomerDashboard(data.user);
-            loginForm.reset();
-            message.textContent = 'Login successful.';
-            showPage('account');
-
-        } catch (error) {
-            message.textContent = error.message || 'Unable to log in.';
-        } finally {
-            button.disabled = false;
-        }
-    });
-}
-
-// Restore an existing session when the page is opened or refreshed.
-const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
-if (sessionError) {
-    console.error('Could not restore session:', sessionError.message);
-} else if (sessionData.session?.user) {
-    loadCustomerDashboard(sessionData.session.user);
-}
-
-// Keep the dashboard in sync when authentication changes.
-supabaseClient.auth.onAuthStateChange((_event, session) => {
-    if (session?.user) {
-        loadCustomerDashboard(session.user);
+  loginForm.addEventListener('submit', async function(event) {
+    event.preventDefault();
+    const message = document.getElementById('login-message');
+    const button = loginForm.querySelector('button');
+    try {
+      const phone = normalizePhone(document.getElementById('login-phone').value);
+      const password = document.getElementById('login-password').value;
+      if (!password) throw new Error('Please enter your password.');
+      button.disabled = true;
+      message.textContent = 'Signing in...';
+      const {data,error} = await supabaseClient.auth.signInWithPassword({
+        email:getLoginEmail(phone),
+        password:password
+      });
+      if (error) throw error;
+      loadCustomerDashboard(data.user);
+      loginForm.reset();
+      message.textContent = 'Login successful.';
+      showPage('account');
+    } catch (error) {
+      message.textContent = error.message || 'Unable to log in.';
+    } finally {
+      button.disabled = false;
     }
-});
+  });
+}
 
+// RESTORE EXISTING SESSION
+const {data:sessionData,error:sessionError} = await supabaseClient.auth.getSession();
+if (sessionError) {
+  console.error('Could not restore session:', sessionError.message);
+} else if (sessionData.session?.user) {
+  loadCustomerDashboard(sessionData.session.user);
+}
+supabaseClient.auth.onAuthStateChange((_event,session) => {
+  if (session?.user) loadCustomerDashboard(session.user);
+});
 </script>
 </body>
 </html>
-

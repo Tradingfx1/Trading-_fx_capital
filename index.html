@@ -1,4 +1,3 @@
-  
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,9 +83,19 @@ a{color:var(--gold2)}
 .payment-options{display:flex;gap:10px;flex-wrap:wrap}
 .payment-options button{flex:1;min-width:130px}
 #package-message,#login-message,#register-message,#withdraw-message{color:var(--gold2);overflow-wrap:anywhere}
+.card-payment-form{display:none;margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:13px;background:rgba(7,16,29,.65)}
+.card-payment-form.show{display:block}
+.card-payment-form h3{margin-bottom:8px}
+.card-logos{display:flex;gap:12px;margin:12px 0;color:var(--gold2);font-weight:bold}
+.card-logos span{padding:7px 11px;border:1px solid var(--line);border-radius:6px}
+.card-payment-form button{width:100%;margin-top:12px}
+.card-payment-form .notice{margin-top:15px}
+.card-fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card-fields-grid>div{min-width:0}
+#card-message{color:var(--gold2);overflow-wrap:anywhere}
 footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px solid rgba(255,255,255,.07);font-size:13px}
 @media(max-width:800px){.market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){main{padding:0 12px;margin:17px auto}.hero{grid-template-columns:1fr}.hero-art{min-height:130px}.hero-art .orbit{width:115px;height:115px;font-size:43px}.package-grid,.service-grid{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px}nav{gap:7px}nav button{padding:9px 11px;font-size:13px}}
+@media(max-width:600px){main{padding:0 12px;margin:17px auto}.hero{grid-template-columns:1fr}.hero-art{min-height:130px}.hero-art .orbit{width:115px;height:115px;font-size:43px}.package-grid,.service-grid{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px}nav{gap:7px}nav button{padding:9px 11px;font-size:13px}.card-fields-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -214,11 +223,47 @@ footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px sol
     <h2>Deposit</h2>
     <p class="muted">Selected package amount</p>
     <h3 id="deposit-amount">KSh 0</h3>
+
+    <h3>Choose Payment Method</h3>
     <div class="payment-options">
       <button type="button" onclick="selectPayment('mpesa')">M-PESA</button>
-      <button type="button" onclick="selectPayment('paypal')">PayPal</button>
+      <button type="button" onclick="selectPayment('card')">💳 Credit / Debit Card</button>
     </div>
-    <p class="muted">Payment processing is not connected yet. Selecting a method will not transfer money.</p>
+
+    <div id="card-payment-form" class="card-payment-form">
+      <h3>Credit / Debit Card Details</h3>
+      <p class="muted">Card checkout preview – Visa and Mastercard</p>
+      <div class="card-logos"><span>VISA</span><span>MASTERCARD</span></div>
+
+      <label for="cardholder">Cardholder Name</label>
+      <input id="cardholder" type="text" placeholder="Name on card" autocomplete="off">
+
+      <label for="cardnumber">Card Number</label>
+      <input id="cardnumber" type="text" inputmode="numeric"
+        placeholder="1234 5678 9012 3456" autocomplete="off">
+
+      <div class="card-fields-grid">
+        <div>
+          <label for="cardexpiry">Expiry Date</label>
+          <input id="cardexpiry" type="text" placeholder="MM/YY" autocomplete="off">
+        </div>
+        <div>
+          <label for="cardcvv">CVV</label>
+          <input id="cardcvv" type="password" inputmode="numeric"
+            placeholder="CVV" autocomplete="off">
+        </div>
+      </div>
+
+      <button type="button" onclick="processCardPayment()">Pay Now</button>
+      <p id="card-message" aria-live="polite"></p>
+      <div class="notice">
+        This is a visual checkout preview only. Card payments are not connected.
+        Do not enter real card details. A secure payment provider must be connected
+        before customers can pay.
+      </div>
+    </div>
+
+    <p class="muted">Choose a payment method to continue.</p>
   </div>
 </section>
 
@@ -301,17 +346,32 @@ function selectPackage(amount) {
   showPage('deposit');
   document.getElementById('deposit-amount').textContent = 'KSh ' + Number(amount).toLocaleString('en-KE');
 }
+
 function selectPayment(method) {
-  if (method === 'paypal') {
-    alert('PayPal payments are not configured yet. No payment has been made.');
+  const cardForm = document.getElementById('card-payment-form');
+  const cardMessage = document.getElementById('card-message');
+  cardForm.classList.remove('show');
+  cardMessage.textContent = '';
+
+  if (method === 'card') {
+    cardForm.classList.add('show');
+    cardForm.scrollIntoView({behavior:'smooth', block:'nearest'});
     return;
   }
+
   if (method === 'mpesa') {
     alert('M-PESA payments are not configured yet. No payment has been made.');
   }
 }
+
+function processCardPayment() {
+  document.getElementById('card-message').textContent =
+    'Card checkout is not connected yet. No payment has been made. Please do not enter real card details.';
+}
+
 window.selectPackage = selectPackage;
 window.selectPayment = selectPayment;
+window.processCardPayment = processCardPayment;
 
 function showWithdrawalMessage() {
   document.getElementById('withdraw-message').textContent =

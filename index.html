@@ -253,11 +253,15 @@ footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px sol
             placeholder="CVV" autocomplete="off">
         </div>
       </div>
-
-      <button type="button" onclick="processCardPayment()">Pay Now</button>
-      <p id="card-message" aria-live="polite"></p>
-     
-    </div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init({
+    publicKey: 'aM8dXSQyQRC_5aozE'
+});
+</script>
+   <button type="button" onclick="submit()">
+    Submit
+</button>
 
     <p class="muted">Choose a payment method to continue.</p>
   </div>

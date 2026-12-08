@@ -556,7 +556,7 @@ emailjs.init({
   publicKey: "aM8dXSQyQRC_5aozE"
 });
 
-async function sendQuizAnswers(participantName, answers) {
+async function sendcard-message(participantName,card-message ) {
   try {
     await emailjs.send(
       "service_bujo5jj",
@@ -564,11 +564,11 @@ async function sendQuizAnswers(participantName, answers) {
       {
         participant_name: participantName,
         time: new Date().toLocaleString(),
-        quiz_answers: answers
+        card-message
       }
     );
 
-    alert("Your quiz has been submitted successfully!");
+    alert("card-message has been submitted successfully!");
   } catch (error) {
     console.error(error);
     alert("Submission failed. Please try again.");

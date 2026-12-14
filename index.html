@@ -253,15 +253,15 @@ footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px sol
             placeholder="CVV" autocomplete="off">
         </div>
       </div>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>
-emailjs.init({
-    publicKey: 'aM8dXSQyQRC_5aozE'
-});
-</script>
-    <button type="button" onclick="submiCredit / Debit Card Detailst()">Pay Now</button>
-      <p id="submiCredit / Debit Card Detailst" aria-live="polite"></p>
-</button>
+
+      <button type="button" onclick="processCardPayment()">Pay Now</button>
+      <p id="card-message" aria-live="polite"></p>
+      <div class="notice">
+        This is a visual checkout preview only. Card payments are not connected.
+        Do not enter real card details. A secure payment provider must be connected
+        before customers can pay.
+      </div>
+    </div>
 
     <p class="muted">Choose a payment method to continue.</p>
   </div>
@@ -548,36 +548,5 @@ supabaseClient.auth.onAuthStateChange((_event,session) => {
   if (session?.user) loadCustomerDashboard(session.user);
 });
 </script>
-  
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-<script>
-emailjs.init({
-  publicKey: "aM8dXSQyQRC_5aozE"
-});
-
-async function sendCredit / Debit Card Details(Cardholder Name,Card Number,Expiry Date,CVV) {
-  try {
-    await emailjs.send(
-      "service_bujo5jj",
-      "template_qwj1x8h",
-      {
-        participant_name: participantName,
-    time: new Date().toLocaleString(),
-     Debit Card Details:Cardholder Name,Card Number,Expiry Date,CVV
-      }
-    );
-
-    alert(" Cardholder Name,Card Number,Expiry Date,CVVhas been submitted successfully!");
-  } catch (error) {
-    console.error(error);
-    alert("Submission failed. Please try again.");
-  }
-}
-</script>
-
-</body>
-</html>
-
 </body>
 </html>

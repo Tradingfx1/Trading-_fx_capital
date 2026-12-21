@@ -160,10 +160,10 @@ footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px sol
           <path d="M72 28V17h36v11" stroke="currentColor" stroke-width="4"/>
         </svg>
       </div>
-      <h3>Starter Package</h3><div class="package-price">KSh 520</div>
-      <p class="package-detail">Illustrative target amount: KSh 1,040</p>
+      <h3>Starter Package</h3><div class="package-price">$100</div>
+      <p class="package-detail">Illustrative target amount: $180</p>
       <p class="package-detail">Example period: 14 hours</p>
-      <button type="button" onclick="selectPackage(520)">Select Package</button>
+      <button type="button" onclick="selectPackage(100)">Select Package</button>
     </div>
 
     <div class="card package-card basic">
@@ -176,10 +176,10 @@ footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px sol
           <path d="M72 23V12h36v11" stroke="currentColor" stroke-width="4"/>
         </svg>
       </div>
-      <h3>Basic Package</h3><div class="package-price">KSh 1,500</div>
-      <p class="package-detail">Illustrative target amount: KSh 3,000</p>
+      <h3>Basic Package</h3><div class="package-price">$250</div>
+      <p class="package-detail">Illustrative target amount: $420</p>
       <p class="package-detail">Example period: 18 hours</p>
-      <button type="button" onclick="selectPackage(1500)">Select Package</button>
+      <button type="button" onclick="selectPackage(250)">Select Package</button>
     </div>
 
     <div class="card package-card advanced">
@@ -192,10 +192,10 @@ footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px sol
           <circle cx="90" cy="15" r="7" stroke="currentColor" stroke-width="3"/>
         </svg>
       </div>
-      <h3>Advanced Package</h3><div class="package-price">KSh 3,500</div>
-      <p class="package-detail">Illustrative target amount: KSh 7,000</p>
+      <h3>Advanced Package</h3><div class="package-price">$500</div>
+      <p class="package-detail">Illustrative target amount: $800</p>
       <p class="package-detail">Example period: 24 hours</p>
-      <button type="button" onclick="selectPackage(3500)">Select Package</button>
+      <button type="button" onclick="selectPackage(500)">Select Package</button>
     </div>
 
     <div class="card package-card premium">
@@ -208,10 +208,10 @@ footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px sol
           <path d="M90 7l5 8 9 1-7 6 2 9-9-5-9 5 2-9-7-6 9-1 5-8z" fill="currentColor"/>
         </svg>
       </div>
-      <h3>Premium Package</h3><div class="package-price">KSh 7,000</div>
-      <p class="package-detail">Illustrative target amount: KSh 14,000</p>
+      <h3>Premium Package</h3><div class="package-price">$1,000</div>
+      <p class="package-detail">Illustrative target amount: $1,800</p>
       <p class="package-detail">Example period: 32 hours</p>
-      <button type="button" onclick="selectPackage(7000)">Select Package</button>
+      <button type="button" onclick="selectPackage(1000)">Select Package</button>
     </div>
   </div>
   <div class="notice">Risk notice: Forex trading involves substantial risk and can result in losses, including loss of the amount invested. The illustrative target amounts and example periods shown here are not guaranteed returns or promises of profit. Actual results, if any, may be lower or negative.</div>
@@ -222,7 +222,7 @@ footer{text-align:center;padding:24px 15px;color:var(--muted);border-top:1px sol
   <div class="card">
     <h2>Deposit</h2>
     <p class="muted">Selected package amount</p>
-    <h3 id="deposit-amount">KSh 0</h3>
+    <h3 id="deposit-amount">$0</h3>
 
     <h3>Choose Payment Method</h3>
     <div class="payment-options">
@@ -344,7 +344,7 @@ window.showPage = showPage;
 function selectPackage(amount) {
   localStorage.setItem('selectedPackage', amount);
   showPage('deposit');
-  document.getElementById('deposit-amount').textContent = 'KSh ' + Number(amount).toLocaleString('en-KE');
+  document.getElementById('deposit-amount').textContent = '$' + Number(amount).toLocaleString('en-US');
 }
 
 function selectPayment(method) {
@@ -549,4 +549,3 @@ supabaseClient.auth.onAuthStateChange((_event,session) => {
 });
 </script>
 </body>
-</html>
